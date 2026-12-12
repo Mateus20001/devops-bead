@@ -14,22 +14,30 @@
   <mat-divider></mat-divider>
 
   <div class="content">
-    <div *ngIf="loading" class="center">
-      <mat-spinner diameter="40"></mat-spinner>
-    </div>
-
-    <div *ngIf="!loading && leaderboardData.length === 0" class="empty">
-      Még senki nem töltötte ki ezt a kvízt.
-    </div>
-
-    <div class="list" *ngIf="!loading">
-      <div class="item" *ngFor="let user of leaderboardData; let i = index">
-        <div class="rank" [ngClass]="'rank-' + (i + 1)">
-          {{ i + 1 }}
-        </div>
-        <div class="name">{{ user.username }}</div>
-        <div class="score">{{ user.topScore }} pont</div>
+    @if (loading) {
+      <div class="center">
+        <mat-spinner diameter="40"></mat-spinner>
       </div>
-    </div>
+    }
+
+    @if (!loading && leaderboardData.length === 0) {
+      <div class="empty">
+        Még senki nem töltötte ki ezt a kvízt.
+      </div>
+    }
+
+    @if (!loading) {
+      <div class="list">
+        @for (user of leaderboardData; track user; let i = $index) {
+          <div class="item">
+            <div class="rank" [ngClass]="'rank-' + (i + 1)">
+              {{ i + 1 }}
+            </div>
+            <div class="name">{{ user.username }}</div>
+            <div class="score">{{ user.topScore }} pont</div>
+          </div>
+        }
+      </div>
+    }
   </div>
 </div>

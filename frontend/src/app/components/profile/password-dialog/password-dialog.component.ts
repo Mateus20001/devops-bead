@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
@@ -8,11 +8,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 
 @Component({
-  selector: 'app-password-dialog',
-  standalone: true,
-  imports: [MatDialogModule, FormsModule, MatFormFieldModule, MatIconModule, ReactiveFormsModule, CommonModule, MatInputModule, MatButtonModule],
-  templateUrl: './password-dialog.component.html',
-  styleUrl: './password-dialog.component.scss'
+    selector: 'app-password-dialog',
+    imports: [MatDialogModule, FormsModule, MatFormFieldModule, MatIconModule, ReactiveFormsModule, MatInputModule, MatButtonModule],
+    templateUrl: './password-dialog.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './password-dialog.component.scss'
 })
 export class PasswordDialogComponent {
   pwForm: FormGroup;

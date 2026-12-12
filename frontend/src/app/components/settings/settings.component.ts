@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,11 +7,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-settings',
-  standalone: true,
-  imports: [CommonModule, MatDialogModule, MatSlideToggleModule, MatButtonModule, MatIconModule, FormsModule],
-  templateUrl: './settings.component.html',
-  styleUrl: './settings.component.scss'
+    selector: 'app-settings',
+    imports: [MatDialogModule, MatSlideToggleModule, MatButtonModule, MatIconModule, FormsModule],
+    templateUrl: './settings.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './settings.component.scss'
 })
 export class SettingsDialogComponent {
   soundsEnabled: boolean = localStorage.getItem('soundsEnabled') !== 'false';

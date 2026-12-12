@@ -1,7 +1,7 @@
 <div class="auth-wrapper">
   <mat-card class="auth-card">
     <h2 class="title">Login</h2>
-    
+
     <form (ngSubmit)="login()" class="auth-form">
       <mat-form-field appearance="outline" class="custom-field">
         <mat-label>Username</mat-label>
@@ -23,7 +23,11 @@
       </div>
     </form>
 
-    <div *ngIf="successMessage" class="feedback success">{{ successMessage }}</div>
-    <div *ngIf="errorMessage" class="feedback error">{{ errorMessage }}</div>
+    @if (successMessage) {
+      <div class="feedback success">{{ successMessage }}</div>
+    }
+    @if (errorMessage) {
+      <div class="feedback error">{{ errorMessage }}</div>
+    }
   </mat-card>
 </div>

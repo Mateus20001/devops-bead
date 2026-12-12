@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { UserDetailsDTO, UserService } from '../../services/user.service';
 import { MatCardModule } from '@angular/material/card';
 import { CommonModule } from '@angular/common';
@@ -18,11 +18,11 @@ import { SettingsDialogComponent } from '../settings/settings.component';
 Chart.register(...registerables);
 
 @Component({
-  selector: 'app-profile',
-  standalone: true,
-  imports: [MatExpansionModule,MatCardModule, CommonModule, MatChipsModule, MatCardModule, MatDivider, MatIconModule, MatSpinner, MatDialogModule, MatSnackBarModule, MatButtonModule],
-  templateUrl: './profile.component.html',
-  styleUrls: ['./profile.component.scss']
+    selector: 'app-profile',
+    imports: [MatExpansionModule, MatCardModule, CommonModule, MatChipsModule, MatCardModule, MatDivider, MatIconModule, MatSpinner, MatDialogModule, MatSnackBarModule, MatButtonModule],
+    templateUrl: './profile.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./profile.component.scss']
 })
 export class ProfileComponent {
   user: UserDetailsDTO | null = null;

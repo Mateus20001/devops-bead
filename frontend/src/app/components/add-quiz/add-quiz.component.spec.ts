@@ -1,4 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { RouterTestingModule } from '@angular/router/testing';
 
 import { AddQuizComponent } from './add-quiz.component';
 
@@ -8,7 +11,8 @@ describe('AddQuizComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AddQuizComponent]
+      imports: [AddQuizComponent, HttpClientTestingModule, RouterTestingModule],
+      providers: [provideNoopAnimations()]
     })
     .compileComponents();
 

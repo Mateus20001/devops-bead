@@ -59,7 +59,7 @@ export interface QuizLeaderboard {
   providedIn: 'root'
 })
 export class QuizService {
-  private apiUrl = 'http://localhost:8080/api/quizzes';
+  private apiUrl = '/api/quizzes';
 
   constructor(private http: HttpClient) {}
 

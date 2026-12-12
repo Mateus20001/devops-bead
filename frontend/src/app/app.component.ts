@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs/internal/operators/filter';
 import { UserService } from './services/user.service';
@@ -14,35 +14,35 @@ import { Observable } from 'rxjs/internal/Observable';
 
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [RouterOutlet, RouterLink, 
-    RouterLinkActive, CommonModule, MatToolbarModule, MatButtonModule, MatIconModule],
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'],
-  animations: [
-    trigger('loginFade', [
-      transition(':leave', [
-        animate('500ms 200ms ease-in', style({ opacity: 0 }))
-      ])
-    ]),
-    trigger('mainLayoutAnimation', [
-      transition(':enter', [
-        style({ opacity: 0 }),
-        animate('400ms 700ms ease-out', style({ opacity: 1 }))
-      ])
-    ]),
-    trigger('slideLeft', [
-      transition(':leave', [
-        animate('700ms ease-in', style({ transform: 'translateX(-100%)' }))
-      ])
-    ]),
-    trigger('formFade', [
-      transition(':leave', [
-        animate('500ms ease-in', style({ opacity: 0, transform: 'translate(-50%, -50%) scale(0.9)' }))
-      ])
-    ])
-  ]
+    selector: 'app-root',
+    imports: [RouterOutlet, RouterLink,
+        RouterLinkActive, CommonModule, MatToolbarModule, MatButtonModule, MatIconModule],
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    animations: [
+        trigger('loginFade', [
+            transition(':leave', [
+                animate('500ms 200ms ease-in', style({ opacity: 0 }))
+            ])
+        ]),
+        trigger('mainLayoutAnimation', [
+            transition(':enter', [
+                style({ opacity: 0 }),
+                animate('400ms 700ms ease-out', style({ opacity: 1 }))
+            ])
+        ]),
+        trigger('slideLeft', [
+            transition(':leave', [
+                animate('700ms ease-in', style({ transform: 'translateX(-100%)' }))
+            ])
+        ]),
+        trigger('formFade', [
+            transition(':leave', [
+                animate('500ms ease-in', style({ opacity: 0, transform: 'translate(-50%, -50%) scale(0.9)' }))
+            ])
+        ])
+    ]
 })
 export class AppComponent{
   title = 'QuizMode';

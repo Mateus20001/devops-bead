@@ -36,7 +36,7 @@
   .role-chip { background: #ffd740 !important; color: black; font-weight: 500; }
 }
 ::ng-deep .role-chip {
-  --mdc-chip-label-text-color: black !important;
+  --mat-chip-label-text-color: black !important;
   color: black !important;
 
   .mat-mdc-chip-label {

@@ -210,7 +210,7 @@ mat-card-title, mat-card-subtitle, mat-card-content {
 
 /* A ::ng-deep segít bejutni a Material belső elemeihez */
 ::ng-deep .black-text-chip {
-  --mdc-chip-label-text-color: black !important;
+  --mat-chip-label-text-color: black !important;
   color: black !important;
 
   .mat-mdc-chip-label {

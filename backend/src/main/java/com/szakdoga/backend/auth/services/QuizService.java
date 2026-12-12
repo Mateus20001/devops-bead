@@ -161,8 +161,7 @@ public class QuizService {
     }
 
     private boolean validateSingleChoice(QuizQuestion question, List<Long> choiceIds) {
-        if (choiceIds == null || choiceIds.isEmpty()) return false;
-        // Csak az első elemet nézzük, ahogy kérted
+        if (choiceIds == null || choiceIds.size() != 1) return false;
         Long selectedId = choiceIds.get(0);
         return question.getChoices().stream()
                 .anyMatch(c -> c.getId().equals(selectedId) && c.isCorrect());
@@ -178,7 +177,8 @@ public class QuizService {
                 .collect(Collectors.toSet());
 
         // Akkor helyes, ha a beküldött ID-k pontosan megegyeznek a helyes ID-kkal
-        return correctIds.equals(Set.copyOf(selectedIds));
+        Set<Long> selectedIdSet = new HashSet<>(selectedIds);
+        return selectedIdSet.size() == selectedIds.size() && correctIds.equals(selectedIdSet);
     }
 
     @Transactional

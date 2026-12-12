@@ -1,14 +1,14 @@
 <div class="register-wrapper">
   <mat-card class="register-card">
     <h2 class="title">Register</h2>
-    
+
     <form (ngSubmit)="register()" class="register-form">
-      
+
       <mat-form-field appearance="outline" class="custom-field">
         <mat-label>Username</mat-label>
         <input matInput [(ngModel)]="username" name="username" required />
       </mat-form-field>
-      
+
       <mat-form-field appearance="outline" class="custom-field">
         <mat-label>First Name</mat-label>
         <input matInput [(ngModel)]="firstName" name="firstName" required />
@@ -31,7 +31,11 @@
       </div>
     </form>
 
-    <div *ngIf="successMessage" class="message success">{{ successMessage }}</div>
-    <div *ngIf="errorMessage" class="message error">{{ errorMessage }}</div>
+    @if (successMessage) {
+      <div class="message success">{{ successMessage }}</div>
+    }
+    @if (errorMessage) {
+      <div class="message error">{{ errorMessage }}</div>
+    }
   </mat-card>
 </div>

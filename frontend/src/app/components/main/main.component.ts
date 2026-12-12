@@ -1,19 +1,19 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatChip, MatChipsModule } from '@angular/material/chips';
 import { PopularQuizDTO, QuizService } from '../../services/quiz.service';
 import { Router } from '@angular/router';
 import { MatIcon, MatIconModule } from '@angular/material/icon';
-import { CommonModule } from '@angular/common';
+
 import { MatCardModule } from '@angular/material/card';
 import { MatDivider } from '@angular/material/divider';
 import { MatButton, MatButtonModule } from '@angular/material/button';
 
 @Component({
-  selector: 'app-main',
-  standalone: true,
-  imports: [MatChipsModule, MatIcon, CommonModule, MatCardModule, MatDivider, MatIconModule, MatButtonModule, MatButton],
-  templateUrl: './main.component.html',
-  styleUrls: ['./main.component.scss']
+    selector: 'app-main',
+    imports: [MatChipsModule, MatIcon, MatCardModule, MatDivider, MatIconModule, MatButtonModule, MatButton],
+    templateUrl: './main.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit, OnDestroy {
   popularQuizzes: PopularQuizDTO[] = [];

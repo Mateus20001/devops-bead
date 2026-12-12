@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { MatDialogRef } from '@angular/material/dialog';
 
 import { PasswordDialogComponent } from './password-dialog.component';
 
@@ -8,7 +10,8 @@ describe('PasswordDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PasswordDialogComponent]
+      imports: [PasswordDialogComponent],
+      providers: [{ provide: MatDialogRef, useValue: { close: () => {} } }, provideNoopAnimations()]
     })
     .compileComponents();
 

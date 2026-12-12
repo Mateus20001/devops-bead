@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, FormGroup, FormArray, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -18,25 +18,25 @@ import { MatListModule } from '@angular/material/list';
 import { MatChipsModule } from '@angular/material/chips';
 
 @Component({
-  selector: 'app-add-quiz',
-  standalone: true,
-  imports: [
-    CommonModule, 
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
-    MatSelectModule,
-    MatCheckboxModule,
-    MatCardModule,
-    MatIconModule,
-    MatDividerModule,
-    MatSnackBarModule,
-    MatListModule,
-    MatChipsModule
-  ],
-  templateUrl: './add-quiz.component.html',
-  styleUrls: ['./add-quiz.component.scss']
+    selector: 'app-add-quiz',
+    imports: [
+        CommonModule,
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatButtonModule,
+        MatSelectModule,
+        MatCheckboxModule,
+        MatCardModule,
+        MatIconModule,
+        MatDividerModule,
+        MatSnackBarModule,
+        MatListModule,
+        MatChipsModule
+    ],
+    templateUrl: './add-quiz.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./add-quiz.component.scss']
 })
 export class AddQuizComponent implements OnInit {
   quizForm: FormGroup;

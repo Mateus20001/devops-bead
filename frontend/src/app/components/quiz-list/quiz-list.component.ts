@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+
 import { RouterModule } from '@angular/router';
 import { QuizService, Quiz } from '../../services/quiz.service';
 import { UserService } from '../../services/user.service';
@@ -15,10 +15,8 @@ import { LeaderboardComponent } from '../leaderboard/leaderboard.component';
 import { AudioService } from '../../services/audio-service.service';
 
 @Component({
-  selector: 'app-quiz-list',
-  standalone: true,
-  imports: [
-    CommonModule,
+    selector: 'app-quiz-list',
+    imports: [
     RouterModule,
     MatCardModule,
     MatButtonModule,
@@ -26,9 +24,10 @@ import { AudioService } from '../../services/audio-service.service';
     MatChipsModule,
     MatDivider,
     LeaderboardComponent
-  ],
-  templateUrl: './quiz-list.component.html',
-  styleUrls: ['./quiz-list.component.scss']
+],
+    templateUrl: './quiz-list.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./quiz-list.component.scss']
 })
 export class QuizListComponent implements OnInit {
 

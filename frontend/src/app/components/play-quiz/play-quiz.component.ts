@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -26,15 +26,15 @@ export interface FinishQuizDTO {
 }
 
 @Component({
-  selector: 'app-quiz-play',
-  standalone: true,
-  imports: [
-    CommonModule, RouterModule, FormsModule, MatCardModule, MatButtonModule, 
-    MatRadioModule, MatCheckboxModule, MatInputModule, MatProgressBarModule, 
-    MatSnackBarModule, MatIconModule
-  ],
-  templateUrl: './play-quiz.component.html',
-  styleUrls: ['./play-quiz.component.scss']
+    selector: 'app-quiz-play',
+    imports: [
+        CommonModule, RouterModule, FormsModule, MatCardModule, MatButtonModule,
+        MatRadioModule, MatCheckboxModule, MatInputModule, MatProgressBarModule,
+        MatSnackBarModule, MatIconModule
+    ],
+    templateUrl: './play-quiz.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./play-quiz.component.scss']
 })
 export class PlayQuizComponent implements OnInit {
   questions: any[] = [];

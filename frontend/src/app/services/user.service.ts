@@ -42,7 +42,7 @@ export interface UserQuizHistory {
 })
 export class UserService {
   public isLoggingIn: boolean = false;
-  private apiUrl = 'http://localhost:8080/api/users';
+  private apiUrl = '/api/users';
 
   constructor(private http: HttpClient) {}
 

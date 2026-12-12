@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+
 import { FormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
@@ -9,18 +9,17 @@ import { MatCard } from '@angular/material/card';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-register',
-  standalone: true,
-  imports: [
-    CommonModule,
+    selector: 'app-register',
+    imports: [
     FormsModule,
     MatInputModule,
     MatButtonModule,
     MatFormFieldModule,
     MatCard
-  ],
-  templateUrl: './register.component.html',
-  styleUrls: ['./register.component.scss']
+],
+    templateUrl: './register.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./register.component.scss']
 })
 export class RegisterComponent {
   firstName: string = '';
