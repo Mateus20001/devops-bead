@@ -1,0 +1,70 @@
+<div class="home-container">
+  
+  <section class="slideshow-container" *ngIf="popularQuizzes.length > 0">
+    <div class="carousel">
+      <button mat-icon-button (click)="prevSlide()" class="nav-btn left">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+
+      <mat-card class="quiz-slide-card">
+        <div class="card-content-wrapper" *ngFor="let quiz of popularQuizzes; let i = index" [hidden]="i !== currentIndex">
+          
+            <div class="quiz-image" 
+                [class.default-gradient]="!quiz.imageData"
+                [style.background-image]="quiz.imageData ? 'url(' + quiz.imageData + ')' : ''">
+                <div class="badge-overlay">
+                    <mat-chip class="popular-chip" highlighted color="warn">Népszerű</mat-chip>
+                </div>
+            </div>
+          <mat-card-header>
+            <mat-card-title>{{ quiz.title }}</mat-card-title>
+            <mat-card-subtitle>Készítette: {{ quiz.creatorName }}</mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content>
+            <div class="stats">
+              <mat-icon>groups</mat-icon>
+              <span>{{ quiz.uniqueParticipants }} kitöltő</span>
+            </div>
+          </mat-card-content>
+
+          <mat-card-actions align="end">
+            <button mat-flat-button color="primary" (click)="navigateToQuiz(quiz.id)">
+              KITÖLTÖM <mat-icon>play_arrow</mat-icon>
+            </button>
+          </mat-card-actions>
+        </div>
+      </mat-card>
+
+      <button mat-icon-button (click)="nextSlide()" class="nav-btn right">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+
+    <div class="dots-container">
+      <span *ngFor="let dot of popularQuizzes; let i = index" 
+            class="dot" [class.active]="i === currentIndex"
+            (click)="selectSlide(i)"></span>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <mat-divider></mat-divider>
+    <div class="content">
+      <h2 class="mat-headline-4">Miről szól a QuizMode?</h2>
+      <p class="mat-body-1">
+        Ez egy interaktív platform, ahol próbára teheted a tudásod különböző témakörökben. 
+        Versenyezz, és kövesd nyomon a fejlődésedet!
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>© 2026 QuizMode Projekt</p>
+      <div class="credits">
+        <span>Készítette: <strong class="dev-name">Aszmann Máté, K7JLD0</strong></span>
+      </div>
+    </div>
+  </footer>
+</div>

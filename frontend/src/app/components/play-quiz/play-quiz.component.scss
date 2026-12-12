@@ -1,0 +1,80 @@
+.play-wrapper { max-width: 600px; margin: 40px auto; }
+.play-card { margin-top: 20px; padding: 24px; border-radius: 12px; }
+.options-section { margin: 32px 0; display: flex; flex-direction: column; }
+.option-item { margin-bottom: 16px; display: block; }
+.full-width { width: 100%; }
+
+.result-container {
+  text-align: center;
+  .result-card { padding: 48px; border-radius: 20px; }
+  .finish-icon { font-size: 72px; height: 72px; width: 72px; color: #ffd700; margin-bottom: 16px; }
+  .score-badge { font-size: 3.5rem; font-weight: bold; color: #3f51b5; margin: 24px 0; }
+}
+mat-card-title, 
+  mat-card-subtitle, 
+  mat-card-content, 
+  .score-text, 
+  .percentage-text, 
+  .feedback-msg h2,
+  p {
+    color: white !important;
+  }
+.score-circle-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.score-circle {
+  width: 180px;
+  height: 180px;
+  border: 10px solid #eee;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+  .score-text {
+    font-size: 2rem;
+    font-weight: bold;
+  }
+  
+  .percentage-text {
+    font-size: 1.5rem;
+    color: #666;
+  }
+}
+
+.feedback-msg {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+mat-progress-bar {
+  height: 12px;
+  border-radius: 6px;
+  margin-top: 20px;
+}
+
+.question-image-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.03); // Halvány háttér a képnek
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+
+  .question-image {
+    max-width: 100%;
+    max-height: 350px; // Ne legyen túl óriási, maradjon hely a válaszoknak
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.02); // Kicsit ráközelít, ha fölé viszik az egeret
+    }
+  }
+}

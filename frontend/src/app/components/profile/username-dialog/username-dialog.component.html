@@ -1,0 +1,14 @@
+<h2 mat-dialog-title>Felhasználónév módosítása</h2>
+    <mat-dialog-content>
+      <p>A jelenlegi neved: <strong>{{ data.currentUsername }}</strong></p>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Új felhasználónév</mat-label>
+        <input matInput [(ngModel)]="newUsername" placeholder="pl. kismacska123" autofocus>
+      </mat-form-field>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+      <button mat-button (click)="onNoClick()">Mégse</button>
+      <button mat-flat-button color="primary" [disabled]="!newUsername || newUsername === data.currentUsername" [mat-dialog-close]="newUsername">
+        Mentés
+      </button>
+    </mat-dialog-actions>

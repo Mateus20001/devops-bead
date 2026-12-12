@@ -1,0 +1,123 @@
+<div class="profile-container" *ngIf="!loading && user">
+  <mat-card class="profile-card">
+    <div class="profile-header">
+      <div class="avatar-circle">
+        {{ user.firstName[0] }}{{ user.lastName[0] }}
+      </div>
+      <h2 class="mat-headline-4">{{ user.firstName }} {{ user.lastName }}</h2>
+      <mat-chip-set>
+        <mat-chip *ngFor="let role of user.roles" class="role-chip">
+          {{ role }}
+        </mat-chip>
+      </mat-chip-set>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <mat-card-content class="profile-details">
+      <div class="detail-row">
+        <mat-icon color="primary">alternate_email</mat-icon>
+        <div class="text-group">
+          <span class="label">Felhasználónév</span>
+          <span class="value">{{ user.username }}</span>
+        </div>
+        <button mat-icon-button class="edit-btn" (click)="openUsernameDialog()">
+          <mat-icon>edit</mat-icon>
+        </button>
+      </div>
+
+      <div class="detail-row">
+        <mat-icon color="primary">calendar_today</mat-icon>
+        <div class="text-group">
+          <span class="label">Regisztráció időpontja</span>
+          <span class="value">{{ user.createdAt | date: 'yyyy. MMMM dd.' }}</span>
+        </div>
+      </div>
+    <div class="detail-row">
+      <mat-icon color="primary">lock</mat-icon>
+      <div class="text-group">
+        <span class="label">Biztonság</span>
+        <span class="value">********</span>
+      </div>
+      <button mat-stroked-button color="primary" (click)="openPasswordDialog()">
+        Jelszó módosítása
+      </button>
+    </div>
+      <div class="detail-row">
+        <mat-icon color="primary">edit_calendar</mat-icon>
+        <div class="text-group">
+          <span class="label">Utoljára frissítve</span>
+          <span class="value">{{ user.updatedAt | date: 'yyyy. MM. dd. HH:mm' }}</span>
+        </div>
+        
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-stroked-button color="warn" (click)="openSettings()">
+        <mat-icon>settings</mat-icon> Beállítások
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+
+<div class="history-container" *ngIf="!loading && userQuizzes.length > 0">
+  <h3 class="mat-headline-5 section-title">Statisztikák</h3>
+  
+  <div class="charts-wrapper">
+    <div class="chart-container">
+      <h4>Aktivitás (Kvíz/nap)</h4>
+      <canvas #countChart></canvas>
+    </div>
+    <div class="chart-container">
+      <h4>Válaszok aránya</h4>
+      <canvas #ratioChart></canvas>
+    </div>
+  </div>
+  
+  <h3 class="mat-headline-5 section-title">Kvíz előzmények</h3>
+  
+  <mat-accordion class="quiz-accordion">
+    <mat-expansion-panel *ngFor="let attempt of userQuizzes" class="attempt-panel">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon color="primary">history</mat-icon>
+          <strong>{{ attempt.title }}</strong>
+        </mat-panel-title>
+        <mat-panel-description>
+          Eredmény: {{ attempt.score }} / {{ attempt.totalQuestions }} 
+          ({{ attempt.completedAt | date: 'yyyy.MM.dd. HH:mm' }})
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+
+      <div class="answers-grid">
+        <div *ngFor="let a of attempt.answers" 
+             class="answer-item" 
+             [ngClass]="a.correct ? 'correct-answer' : 'wrong-answer'">
+          
+          <div class="q-header">
+            <mat-icon>{{ a.correct ? 'check_circle' : 'cancel' }}</mat-icon>
+            <span class="question-text">{{ a.questionText }}</span>
+          </div>
+
+          <div class="ans-details">
+            <div class="user-val">
+              <strong>Válaszod:</strong> {{ a.userAnswer || 'Nincs megadva' }}
+            </div>
+            <div class="correct-val" *ngIf="!a.correct">
+              <strong>Helyes válasz:</strong> {{ a.correctAnswer }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</div>
+
+<div class="empty-history" *ngIf="!loading && userQuizzes.length === 0">
+  <p>Még nem töltöttél ki egyetlen kvízt sem.</p>
+</div>
+
+<div class="loading-container" *ngIf="loading">
+  <mat-spinner diameter="50"></mat-spinner>
+</div>

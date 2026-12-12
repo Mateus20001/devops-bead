@@ -1,0 +1,49 @@
+<div *ngIf="isAuthPage" class="app-background" [class.logging-in]="isLoggingIn">
+  <div class="left-side"></div>
+  <div class="divider"></div>
+  <div class="right-side"><div class="right-bg"></div></div>
+
+  <div class="form-container">
+    <router-outlet></router-outlet>
+  </div>
+</div>
+
+<div *ngIf="!isAuthPage" class="main-layout">
+  <mat-toolbar color="primary" class="navbar">
+    <span class="brand">{{title}}</span>
+    
+    <div class="nav-links">
+      <a mat-button routerLink="/home" routerLinkActive="active-link">
+        <mat-icon>home</mat-icon> Kezdőlap
+      </a>
+
+      <a mat-button routerLink="/quizzes" routerLinkActive="active-link">
+        <mat-icon>quiz</mat-icon> Kvízek
+      </a>
+
+      <a mat-button routerLink="/add-quiz" routerLinkActive="active-link" *ngIf="isAdmin()">
+        <mat-icon>add</mat-icon> Új Kvíz
+      </a>
+
+      <a mat-button routerLink="/profile" routerLinkActive="active-link">
+        <mat-icon>person</mat-icon> Profil
+      </a>
+      <div class="session-timer" matTooltip="Munkamenet lejárata">
+        <mat-icon>timer</mat-icon>
+        <span>{{ timeLeft$ | async }}</span>
+      </div>
+
+      <button mat-raised-button color="warn" (click)="logout()">
+        <mat-icon>logout</mat-icon> Kijelentkezés
+      </button>
+    </div>
+  </mat-toolbar>
+
+  <div class="main-content-wrapper">
+    <div class="content-overlay">
+      <main class="centered-content" @slideDown>
+        <router-outlet #outlet="outlet"></router-outlet>
+      </main>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="auth-wrapper">
+  <mat-card class="auth-card">
+    <h2 class="title">Login</h2>
+    
+    <form (ngSubmit)="login()" class="auth-form">
+      <mat-form-field appearance="outline" class="custom-field">
+        <mat-label>Username</mat-label>
+        <input matInput [(ngModel)]="username" name="username" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="custom-field">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" [(ngModel)]="password" name="password" required />
+      </mat-form-field>
+
+      <div class="button-group">
+        <button mat-raised-button color="primary" type="submit" class="main-btn">
+          Login
+        </button>
+        <button mat-button type="button" (click)="goToRegister()" class="link-btn">
+          Don't have an account? Register
+        </button>
+      </div>
+    </form>
+
+    <div *ngIf="successMessage" class="feedback success">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="feedback error">{{ errorMessage }}</div>
+  </mat-card>
+</div>

@@ -1,0 +1,37 @@
+<div class="register-wrapper">
+  <mat-card class="register-card">
+    <h2 class="title">Register</h2>
+    
+    <form (ngSubmit)="register()" class="register-form">
+      
+      <mat-form-field appearance="outline" class="custom-field">
+        <mat-label>Username</mat-label>
+        <input matInput [(ngModel)]="username" name="username" required />
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="custom-field">
+        <mat-label>First Name</mat-label>
+        <input matInput [(ngModel)]="firstName" name="firstName" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="custom-field">
+        <mat-label>Last Name</mat-label>
+        <input matInput [(ngModel)]="lastName" name="lastName" required />
+      </mat-form-field>
+
+
+      <mat-form-field appearance="outline" class="custom-field">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" [(ngModel)]="password" name="password" required />
+      </mat-form-field>
+
+      <div class="button-container">
+        <button mat-raised-button color="primary" type="submit" class="wide-btn">Register</button>
+        <button mat-button type="button" (click)="goToLogin()" class="back-btn">Back to Login</button>
+      </div>
+    </form>
+
+    <div *ngIf="successMessage" class="message success">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="message error">{{ errorMessage }}</div>
+  </mat-card>
+</div>

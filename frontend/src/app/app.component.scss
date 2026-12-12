@@ -1,0 +1,184 @@
+.app-background {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  font-family: 'Roboto', sans-serif;
+  background: #000; 
+  position: relative;
+  overflow: hidden;
+
+  .left-side {
+    // --- Your Requested Layout ---
+    flex: 1.2; 
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 75% 100%, 0 100%); 
+    
+    // --- Animation Logic ---
+    will-change: transform;
+    transition: transform 0.9s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.7s ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -25%; 
+      left: -25%;
+      width: 150%; 
+      height: 150%;
+      background-image: url('../assets/question_marks_background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: rotate(15deg);
+      transform-origin: center;
+    }
+  }
+
+  /* --- Keeping the rest of the working code below --- */
+
+  .divider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.4);
+    z-index: 5;
+    pointer-events: none;
+    clip-path: polygon(
+      calc(54.5% - 2px) 0, 
+      calc(54.5% + 2px) 0, 
+      calc(40.9% + 2px) 100%, 
+      calc(40.9% - 2px) 100%
+    );
+    transition: opacity 0.5s ease-out;
+  }
+
+  .right-side {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+
+    .right-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: url("../assets/brain.jpg");
+      background-size: cover;
+      background-position: center;
+      transform: rotate(180deg);
+    }
+  }
+
+  .form-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    width: 400px;
+    max-width: 90%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+&.logging-in {
+    .left-side {
+      transform: translateX(-100%) !important;
+    }
+    .form-container {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .divider {
+      opacity: 0;
+    }
+  }
+}
+
+
+.main-layout {
+  animation: fadeInFromBlack 1.2s forwards;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-links {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Background Image logic */
+.main-content-wrapper {
+  flex: 1;
+  background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070'); // Example tech background
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  overflow-y: auto;
+}
+.content-overlay {
+  min-height: 100%;
+  background: rgba(255, 255, 255, 0.85); // Light overlay to keep text readable
+  display: flex;
+  justify-content: center;
+}
+
+.centered-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 40px 20px; // Smaller side margins as requested
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  height: fit-content; // Ensures the white box only grows as much as needed
+}
+@keyframes fadeInFromBlack {
+  from { filter: brightness(0); }
+  to { filter: brightness(1); }
+}
+
+@keyframes dropFromTop {
+  from { transform: translateY(-100vh); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.session-timer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 15px;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: 'monospace'; // Fix szélességű számok, hogy ne ugráljon a szöveg
+  font-size: 0.9rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  margin-right: 10px;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+}

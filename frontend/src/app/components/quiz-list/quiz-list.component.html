@@ -1,0 +1,59 @@
+<div class="container">
+  <div class="header">
+    <h1>Elérhető Kvízek</h1>
+    <p>Válassz egyet és teszteld a tudásod!</p>
+  </div>
+
+  <div *ngIf="loading" class="loading-state">
+    Kvízek betöltése...
+  </div>
+
+  <div class="quiz-grid" *ngIf="!loading">
+    <mat-card *ngFor="let quiz of quizzes" class="quiz-card" [class.is-started]="quiz.started">
+      <mat-card-header
+        [class.has-image]="quiz.imageData"
+        [style.background-image]="quiz.imageData ? 'url(' + quiz.imageData + ')' : null">
+        <div mat-card-avatar class="quiz-icon">
+          <mat-icon>quiz</mat-icon>
+        </div>
+        <mat-card-title class="quiz-title">{{ quiz.title }}</mat-card-title>
+        <mat-card-subtitle>Készítő: {{ quiz.authorName || 'Nincs készítő megadva' }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p class="description">{{ quiz.description }}</p>
+      </mat-card-content>
+
+      <mat-divider></mat-divider>
+
+      <mat-card-actions align="end">
+
+        <button mat-icon-button color="primary" (click)="openLeaderboard(quiz)" matTooltip="Ranglista">
+          <mat-icon>leaderboard</mat-icon>
+        </button>
+
+        <button mat-flat-button color="primary" [routerLink]="['/play-quiz', quiz.id]" (click)="playStart()" matTooltip="Kvíz kitöltése">
+          <mat-icon>play_arrow</mat-icon> 
+          {{ quiz.started ? 'FOLYTATÁS' : 'KITÖLTÉS' }}
+        </button>
+
+        <button mat-stroked-button color="accent" *ngIf="isAdmin" [routerLink]="['/edit-quiz', quiz.id]" matTooltip="Szerkesztés">
+          <mat-icon>edit</mat-icon> Szerkesztés
+        </button>
+        <button mat-icon-button color="warn" *ngIf="isAdmin" (click)="onDeleteQuiz(quiz.id!)" matTooltip="Törlés">
+            <mat-icon>delete_forever</mat-icon>
+            </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div *ngIf="!loading && quizzes.length === 0" class="empty-state">
+    Még nincsenek létrehozott kvízek.
+  </div>
+</div>
+<app-leaderboard 
+  *ngIf="selectedQuizForLeaderboard" 
+  [quizId]="selectedQuizForLeaderboard.id"
+  [quizTitle]="selectedQuizForLeaderboard.title"
+  (close)="closeLeaderboard()">
+</app-leaderboard>

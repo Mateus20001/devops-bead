@@ -1,0 +1,91 @@
+<div class="play-wrapper" *ngIf="!loading && questions.length > 0">
+  
+  <div class="game-container" *ngIf="!isFinished && currentQuestion">
+    <mat-progress-bar mode="determinate" [value]="(answeredQuestionIds.size / questions.length) * 100"></mat-progress-bar>
+    
+    <mat-card class="play-card">
+      <mat-card-header>
+        <mat-card-subtitle>Kérdés {{currentIndex + 1}} / {{questions.length}} 
+      (Kész: {{answeredQuestionIds.size}})</mat-card-subtitle>
+        <mat-card-title>{{ currentQuestion.question }}</mat-card-title>
+      </mat-card-header>
+      <div class="question-image-wrapper" *ngIf="currentQuestion.imageData">
+        <img [src]="currentQuestion.imageData" class="question-image" alt="Kérdéshez tartozó kép">
+      </div>
+      <mat-card-content class="options-section">
+        
+        <div *ngIf="currentQuestion.quizQuestionType === 'SINGLE_CHOICE'">
+          <mat-radio-group [(ngModel)]="selectedSingleChoice" class="radio-group-vertical">
+            <mat-radio-button *ngFor="let c of currentQuestion.choices" [value]="c.id" class="option-item">
+              {{ c.answer }}
+            </mat-radio-button>
+          </mat-radio-group>
+        </div>
+
+        <div *ngIf="currentQuestion.quizQuestionType === 'MULTIPLE_CHOICE'" class="checkbox-list">
+          <mat-checkbox *ngFor="let c of currentQuestion.choices" 
+                        (change)="onToggleCheckbox(c.id, $event.checked)"
+                        class="option-item">
+            {{ c.answer }}
+          </mat-checkbox>
+        </div>
+
+        <div *ngIf="currentQuestion.quizQuestionType === 'SHORT_ANSWER'">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Válaszod</mat-label>
+            <input matInput 
+                   [(ngModel)]="shortAnswerText" 
+                   (keyup.enter)="submitAnswer()"
+                   placeholder="Írd ide a megoldást..."
+                   autocomplete="off">
+          </mat-form-field>
+        </div>
+
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-flat-button color="primary" 
+            (click)="submitAnswer()"
+            [disabled]="isButtonDisabled() || answeredQuestionIds.has(currentQuestion.id)">
+          {{ answeredQuestionIds.has(currentQuestion.id) ? 'Mentve' : 'Beküldés' }}
+          <mat-icon>{{ answeredQuestionIds.has(currentQuestion.id) ? 'check' : 'send' }}</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>
+<div class="result-container" *ngIf="isFinished && finalResult">
+  <mat-card class="result-card">
+    <mat-card-header>
+      <mat-card-title>Kvíz befejezve!</mat-card-title>
+      <mat-card-subtitle>Befejezve: {{ finalResult.completedAt | date:'yyyy.MM.dd. HH:mm' }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="score-circle-wrapper">
+        <div class="score-circle" [style.border-color]="finalResult.percentage > 50 ? '#4caf50' : '#f44336'">
+          <span class="score-text">{{ finalResult.totalScore }} / {{ questions.length }}</span>
+          <span class="percentage-text">{{ finalResult.percentage }}%</span>
+        </div>
+      </div>
+
+      <div class="feedback-msg">
+        <h2 *ngIf="finalResult.percentage === 100">Tökéletes! 🏆</h2>
+        <h2 *ngIf="finalResult.percentage >= 80 && finalResult.percentage < 100">Kiváló munka! ✨</h2>
+        <h2 *ngIf="finalResult.percentage < 80">Szép próbálkozás! 👍</h2>
+      </div>
+      <span>A ranglistán a(z) <strong>{{finalResult.rank}}.</strong> helyet érted el!</span>
+      <mat-progress-bar 
+        mode="determinate" 
+        [value]="finalResult.percentage" 
+        [color]="finalResult.percentage > 50 ? 'primary' : 'warn'">
+      </mat-progress-bar>
+    </mat-card-content>
+
+    <mat-card-actions align="start">
+      <button mat-raised-button color="primary" routerLink="/quizzes">
+        Vissza a kvízekhez
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
